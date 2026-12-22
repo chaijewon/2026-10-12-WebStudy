@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Table Design</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    text-align: center;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #26354a;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f5f9;
+}
+
+tbody tr:hover {
+    background: #dcecff;
+    cursor: pointer;
+}
+
+caption {
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>학생 성적 관리</h2>
+
+<table>
+    <caption>STUDENT SCORE</caption>
+
+    <thead>
+        <tr>
+            <th>번호</th>
+            <th>이름</th>
+            <th>과목</th>
+            <th>점수</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>홍길동</td>
+            <td>Java</td>
+            <td>95</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>김철수</td>
+            <td>Oracle</td>
+            <td>88</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>이영희</td>
+            <td>HTML</td>
+            <td>92</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
+l>

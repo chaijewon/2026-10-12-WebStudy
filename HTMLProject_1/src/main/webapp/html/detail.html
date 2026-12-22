@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>게시글 상세보기</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    background: #f5f7fb;
+    font-family: Arial, sans-serif;
+    padding: 40px 15px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+}
+h2 { margin-bottom: 25px; }
+.info {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    color: #777;
+    font-size: 14px;
+}
+.title {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 25px 0;
+}
+.content {
+    min-height: 250px;
+    padding: 25px 0;
+    line-height: 1.8;
+    border-bottom: 1px solid #ddd;
+}
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+.list { background: #6c757d; }
+.edit { background: #3478e5; }
+.delete { background: #dc3545; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>공지사항</h2>
+
+    <div class="info">
+        <span>작성자 : 관리자</span>
+        <span>2026.12.22 | 조회수 250</span>
+    </div>
+
+    <div class="title">
+        2026년 교육과정 모집 안내
+    </div>
+
+    <div class="content">
+        안녕하세요. SIST 교육센터입니다.<br><br>
+        2026년 IT 전문 개발자 양성과정 교육생을 모집합니다.<br>
+        Java / Spring Boot / React / Spring AI<br><br>
+        많은 관심 부탁드립니다.
+    </div>
+
+    <div class="buttons">
+        <button class="list"
+                onclick="location.href='list.html'">
+            목록
+        </button>
+
+        <div>
+            <button class="edit"
+                    onclick="location.href='update.html'">
+                수정
+            </button>
+
+            <button class="delete"
+                    onclick="location.href='delete.html'">
+                삭제
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

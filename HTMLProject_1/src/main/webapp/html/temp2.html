@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS PROPERTY LAB</title>
+
+<style>
+/* =========================
+   1. 기본 디자인
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    background: #f1f5f9;
+    color: #263247;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    color: #172554;
+    font-size: 32px;
+}
+
+h2 {
+    color: #1d4ed8;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #334155;
+    margin-top: 25px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.desc {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.demo {
+    padding: 20px;
+    margin: 15px 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+code {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 3px 7px;
+    border-radius: 5px;
+}
+
+/* =========================
+   2. 박스 속성
+========================= */
+
+/* 크기 */
+.box-size {
+    width: 250px;
+    height: 100px;
+    background: #bfdbfe;
+    padding: 15px;
+}
+
+/* 외부 여백 */
+.box-margin {
+    width: 200px;
+    padding: 15px;
+    margin: 25px;
+    background: #dbeafe;
+}
+
+/* 내부 여백 */
+.box-padding {
+    padding: 30px;
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+}
+
+/* 테두리 */
+.box-border {
+    padding: 20px;
+    border: 4px solid #2563eb;
+    background: #eff6ff;
+}
+
+/* 테두리 종류 */
+.border-style {
+    padding: 12px;
+    margin: 8px;
+    border: 3px dashed #2563eb;
+}
+
+/* 둥근 모서리 */
+.box-radius {
+    padding: 20px;
+    border-radius: 20px;
+    background: #dbeafe;
+}
+
+/* 원형 */
+.box-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #60a5fa;
+}
+
+/* 그림자 */
+.box-shadow {
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+/* 박스 크기 계산 */
+.box-sizing {
+    width: 250px;
+    padding: 20px;
+    border: 5px solid #2563eb;
+    box-sizing: border-box;
+    background: #dbeafe;
+}
+
+/* =========================
+   3. 가시 속성
+========================= */
+
+/* 표시 방식 */
+.display-block {
+    display: block;
+    background: #bfdbfe;
+    padding: 10px;
+}
+
+.display-inline {
+    display: inline;
+    background: #bbf7d0;
+    padding: 10px;
+}
+
+.display-inline-block {
+    display: inline-block;
+    width: 120px;
+    padding: 10px;
+    background: #fde68a;
+}
+
+/* display none */
+.display-none {
+    display: none;
+}
+
+/* visibility */
+.visibility-hidden {
+    visibility: hidden;
+}
+
+/* 투명도 */
+.opacity-box {
+    width: 180px;
+    padding: 20px;
+    background: #2563eb;
+    color: white;
+}
+
+.opacity-1 { opacity: 1; }
+.opacity-07 { opacity: .7; }
+.opacity-03 { opacity: .3; }
+
+/* overflow */
+.overflow-box {
+    width: 250px;
+    height: 90px;
+    padding: 10px;
+    border: 2px solid #2563eb;
+    overflow: auto;
+    background: #eff6ff;
+}
+
+/* =========================
+   4. 배경 속성
+========================= */
+
+/* 배경색 */
+.bg-color {
+    padding: 25px;
+    background-color: #dbeafe;
+}
+
+/* 배경 이미지 */
+.bg-image {
+    height: 180px;
+    background-image: url(
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+    );
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 12px;
+}
+
+/* 이미지 반복 */
+.bg-repeat {
+    height: 120px;
+    background-image: url(
+      "https://www.transparenttextures.com/patterns/cubes.png"
+    );
+    background-repeat: repeat;
+    border: 1px solid #cbd5e1;
+}
+
+/* 이미지 크기 */
+.bg-cover {
+    height: 180px;
+    background-image: url(
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+    );
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-contain {
+    height: 180px;
+    background-image: url(
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+    );
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #e2e8f0;
+}
+
+/* 그라데이션 */
+.bg-gradient {
+    padding: 35px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+    border-radius: 12px;
+}
+
+/* =========================
+   5. 실무 종합 카드
+========================= */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg, #eff6ff, white
+    );
+    border: 1px solid #dbeafe;
+    box-shadow: 0 5px 15px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.15);
+}
+
+.card button {
+    border: none;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #1d4ed8;
+}
+
+/* 반응형 */
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>CSS PROPERTY LAB</h1>
+<p class="desc">
+CSS 박스 속성 / 가시 속성 / 배경 속성을
+실제 화면에서 확인하는 실습 페이지
+</p>
+
+<!-- =========================
+     01. BOX PROPERTY
+========================= -->
+<div class="section">
+
+<h2>01. 박스 속성 (Box Property)</h2>
+<p class="desc">
+HTML 요소의 크기, 여백, 테두리, 그림자를 설정합니다.
+</p>
+
+<h3>① width / height</h3>
+<div class="demo">
+    <div class="box-size">
+        width: 250px<br>
+        height: 100px
+    </div>
+</div>
+
+<h3>② margin (외부 여백)</h3>
+<div class="demo">
+    <div class="box-margin">
+        margin: 25px
+    </div>
+</div>
+
+<h3>③ padding (내부 여백)</h3>
+<div class="demo">
+    <div class="box-padding">
+        padding: 30px
+    </div>
+</div>
+
+<h3>④ border (테두리)</h3>
+<div class="demo">
+    <div class="box-border">
+        border: 4px solid blue
+    </div>
+    <div class="border-style">
+        border: 3px dashed blue
+    </div>
+</div>
+
+<h3>⑤ border-radius (모서리)</h3>
+<div class="demo">
+    <div class="box-radius">
+        border-radius: 20px
+    </div>
+    <br>
+    <div class="box-circle"></div>
+</div>
+
+<h3>⑥ box-shadow (그림자)</h3>
+<div class="demo">
+    <div class="box-shadow">
+        box-shadow: 0 8px 20px gray
+    </div>
+</div>
+
+<h3>⑦ box-sizing (박스 크기 계산)</h3>
+<div class="demo">
+    <div class="box-sizing">
+        width: 250px<br>
+        padding: 20px<br>
+        border: 5px
+    </div>
+</div>
+
+<p><code>content-box</code> : 콘텐츠 크기 기준</p>
+<p><code>border-box</code> : 테두리까지 포함한 크기 기준</p>
+
+</div>
+
+<!-- =========================
+     02. VISIBILITY
+========================= -->
+<div class="section">
+
+<h2>02. 가시 속성 (Visibility Property)</h2>
+<p class="desc">
+요소의 표시 방식, 숨김, 투명도, 넘침을 설정합니다.
+</p>
+
+<h3>① display</h3>
+<div class="demo">
+    <div class="display-block">display: block</div>
+    <br>
+    <span class="display-inline">inline 1</span>
+    <span class="display-inline">inline 2</span>
+    <br><br>
+    <div class="display-inline-block">inline-block 1</div>
+    <div class="display-inline-block">inline-block 2</div>
+</div>
+
+<h3>② display: none</h3>
+<div class="demo">
+    <span>1번</span>
+    <span class="display-none">2번</span>
+    <span>3번</span>
+    <p class="desc">2번은 화면에서 제거되고 공간도 사라집니다.</p>
+</div>
+
+<h3>③ visibility: hidden</h3>
+<div class="demo">
+    <div class="visibility-demo">
+        <span>1번</span>
+        <span class="visibility-hidden">2번</span>
+        <span>3번</span>
+    </div>
+    <p class="desc">2번은 보이지 않지만 공간은 유지됩니다.</p>
+</div>
+
+<h3>④ opacity (투명도)</h3>
+<div class="demo">
+    <div class="opacity-box opacity-1">opacity: 1</div>
+    <br>
+    <div class="opacity-box opacity-07">opacity: 0.7</div>
+    <br>
+    <div class="opacity-box opacity-03">opacity: 0.3</div>
+</div>
+
+<h3>⑤ overflow (넘치는 콘텐츠)</h3>
+<div class="demo">
+    <div class="overflow-box">
+        CSS는 웹 페이지의 디자인을 담당합니다.
+        요소의 크기와 여백, 배경과 테두리 등을
+        설정할 수 있습니다.
+        콘텐츠가 지정한 영역을 초과하면
+        overflow 속성으로 처리할 수 있습니다.
+    </div>
+</div>
+
+<p><code>visible</code> : 넘치는 부분 표시</p>
+<p><code>hidden</code> : 넘치는 부분 숨김</p>
+<p><code>scroll</code> : 스크롤 표시</p>
+<p><code>auto</code> : 필요할 때 스크롤 표시</p>
+
+</div>
+
+<!-- =========================
+     03. BACKGROUND
+========================= -->
+<div class="section">
+
+<h2>03. 배경 속성 (Background Property)</h2>
+<p class="desc">
+배경색, 이미지, 반복, 크기, 위치 등을 설정합니다.
+</p>
+
+<h3>① background-color</h3>
+<div class="demo">
+    <div class="bg-color">
+        background-color: #dbeafe
+    </div>
+</div>
+
+<h3>② background-image</h3>
+<div class="demo">
+    <div class="bg-image"></div>
+</div>
+
+<h3>③ background-repeat</h3>
+<div class="demo">
+    <div class="bg-repeat"></div>
+</div>
+
+<h3>④ background-size: cover</h3>
+<div class="demo">
+    <div class="bg-cover"></div>
+    <p class="desc">이미지가 영역 전체를 채웁니다.</p>
+</div>
+
+<h3>⑤ background-size: contain</h3>
+<div class="demo">
+    <div class="bg-contain"></div>
+    <p class="desc">이미지 전체가 보이도록 맞춥니다.</p>
+</div>
+
+<h3>⑥ background: linear-gradient</h3>
+<div class="demo">
+    <div class="bg-gradient">
+        CSS BACKGROUND GRADIENT
+    </div>
+</div>
+
+<p><code>background-color</code> : 배경색</p>
+<p><code>background-image</code> : 배경 이미지</p>
+<p><code>background-repeat</code> : 이미지 반복</p>
+<p><code>background-size</code> : 이미지 크기</p>
+<p><code>background-position</code> : 이미지 위치</p>
+<p><code>background-attachment</code> : 배경 고정</p>
+
+</div>
+
+<!-- =========================
+     04. 종합 실무 예제
+========================= -->
+<div class="section">
+
+<h2>04. 실무 종합 예제 : 교육 과정 카드</h2>
+<p class="desc">
+박스 + 가시 + 배경 속성을 함께 활용합니다.
+</p>
+
+<div class="card-list">
+
+    <div class="card">
+        <h3>JAVA</h3>
+        <p>객체지향 프로그래밍</p>
+        <button>자세히 보기</button>
+    </div>
+
+    <div class="card">
+        <h3>SPRING BOOT</h3>
+        <p>웹 애플리케이션 개발</p>
+        <button>자세히 보기</button>
+    </div>
+
+    <div class="card">
+        <h3>SPRING AI</h3>
+        <p>AI 응용 서비스 개발</p>
+        <button>자세히 보기</button>
+    </div>
+
+</div>
+</div>
+
+</div>
+</body>
+</html>

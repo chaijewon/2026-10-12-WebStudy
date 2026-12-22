@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS 속성 정리 - 글자 · 위치 · 유동</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        padding: 16px;
+        background: #f3f6f9;
+        color: #374151;
+        font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+        line-height: 1.6;
+    }
+    .page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid #edf0f3;
+        border-radius: 16px;
+        box-shadow: 0 3px 14px rgba(30, 50, 70, .04);
+    }
+    .section { margin-bottom: 42px; }
+    .section-title {
+        margin: 18px 0 12px;
+        padding-bottom: 10px;
+        color: #2858bd;
+        font-size: 23px;
+        font-weight: 800;
+        border-bottom: 1px solid #dce3eb;
+    }
+    .section-desc {
+        margin: 14px 0 24px;
+        color: #7b8491;
+        font-size: 13px;
+    }
+    .sub-title {
+        margin: 22px 0 12px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #374151;
+    }
+    .demo {
+        min-height: 90px;
+        margin: 12px 0 22px;
+        padding: 18px;
+        background: #fafbfd;
+        border: 1px solid #e0e5eb;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .sample {
+        display: inline-block;
+        padding: 14px;
+        background: #dbeafe;
+        color: #334155;
+    }
+    .code {
+        margin: 8px 0 18px;
+        padding: 12px 15px;
+        background: #f4f6f8;
+        border-left: 4px solid #4b78d1;
+        border-radius: 5px;
+        color: #455468;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        white-space: pre-wrap;
+    }
+
+    /* 글자 속성 예제 */
+    .font-family-demo { font-family: Georgia, serif; }
+    .font-size-demo { font-size: 26px; }
+    .font-weight-demo { font-weight: 900; }
+    .color-demo { color: #2563eb; }
+    .line-height-demo { line-height: 2.2; }
+    .letter-spacing-demo { letter-spacing: 5px; }
+    .text-align-demo { display: block; text-align: center; }
+    .text-decoration-demo { text-decoration: underline wavy #e05252; }
+    .text-shadow-demo { color: #1d4ed8; font-size: 25px; text-shadow: 3px 3px 4px #aab6c8; }
+
+    /* 위치 속성 예제 */
+    .position-stage {
+        position: relative;
+        height: 190px;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 8px;
+    }
+    .pos-box {
+        width: 145px;
+        min-height: 54px;
+        padding: 12px;
+        border: 1px solid #8bb5ef;
+        background: #dbeafe;
+        color: #24446e;
+        text-align: center;
+        font-size: 13px;
+    }
+    .static-box { position: static; }
+    .relative-box { position: relative; left: 35px; top: 8px; background: #dcfce7; border-color: #65b985; }
+    .absolute-box { position: absolute; right: 18px; bottom: 16px; background: #fef3c7; border-color: #e7b84c; }
+    .fixed-note {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 10;
+        padding: 9px 13px;
+        color: #fff;
+        background: #334155;
+        border-radius: 7px;
+        font-size: 12px;
+        box-shadow: 0 3px 10px #0002;
+    }
+    .sticky-wrap {
+        height: 125px;
+        overflow: auto;
+        border: 1px solid #dbe2ea;
+        border-radius: 8px;
+        background: #fff;
+    }
+    .sticky-title {
+        position: sticky;
+        top: 0;
+        margin: 0;
+        padding: 10px 14px;
+        background: #dbeafe;
+        color: #1e40af;
+        font-weight: 700;
+    }
+    .sticky-content { padding: 12px 14px; }
+
+    /* float 속성 예제 */
+    .float-stage { min-height: 160px; }
+    .float-left {
+        float: left;
+        width: 125px;
+        height: 95px;
+        margin: 0 16px 10px 0;
+        padding: 12px;
+        background: #dbeafe;
+        border: 1px solid #8bb5ef;
+        text-align: center;
+    }
+    .float-right {
+        float: right;
+        width: 125px;
+        height: 95px;
+        margin: 0 0 10px 16px;
+        padding: 12px;
+        background: #dcfce7;
+        border: 1px solid #78c69a;
+        text-align: center;
+    }
+    .clear-box {
+        clear: both;
+        padding: 12px;
+        background: #fff7ed;
+        border: 1px dashed #f0a45b;
+        border-radius: 6px;
+    }
+    .clearfix::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+    @media (max-width: 650px) {
+        body { padding: 7px; }
+        .page { padding: 14px; }
+        .section-title { font-size: 20px; }
+        .fixed-note { right: 8px; bottom: 8px; }
+    }
+</style>
+</head>
+<body>
+<main class="page">
+
+    <!-- 02. 글자 속성 -->
+    <section class="section">
+        <h2 class="section-title">02. 글자 속성 (Text Property)</h2>
+        <p class="section-desc">글꼴, 크기, 굵기, 색상, 줄 간격 및 텍스트 정렬과 장식을 설정합니다.</p>
+
+        <h3 class="sub-title">① font-family (글꼴)</h3>
+        <div class="demo"><span class="sample font-family-demo">font-family: Georgia, serif;</span></div>
+        <div class="code">font-family: "맑은 고딕", Arial, sans-serif;</div>
+
+        <h3 class="sub-title">② font-size (글자 크기)</h3>
+        <div class="demo"><span class="sample font-size-demo">font-size: 26px;</span></div>
+        <div class="code">font-size: 26px;</div>
+
+        <h3 class="sub-title">③ font-weight (글자 굵기)</h3>
+        <div class="demo"><span class="sample font-weight-demo">font-weight: 900;</span></div>
+        <div class="code">font-weight: bold; /* 또는 100 ~ 900 */</div>
+
+        <h3 class="sub-title">④ color (글자 색상)</h3>
+        <div class="demo"><span class="sample color-demo">color: #2563eb;</span></div>
+        <div class="code">color: blue;\ncolor: #2563eb;\ncolor: rgb(37, 99, 235);</div>
+
+        <h3 class="sub-title">⑤ line-height (줄 간격)</h3>
+        <div class="demo"><span class="sample line-height-demo">첫 번째 줄입니다.<br>두 번째 줄입니다.</span></div>
+        <div class="code">line-height: 2.2;</div>
+
+        <h3 class="sub-title">⑥ letter-spacing (글자 간격)</h3>
+        <div class="demo"><span class="sample letter-spacing-demo">글자 간격 확인</span></div>
+        <div class="code">letter-spacing: 5px;</div>
+
+        <h3 class="sub-title">⑦ text-align (가로 정렬)</h3>
+        <div class="demo"><span class="sample text-align-demo">가운데 정렬 (center)</span></div>
+        <div class="code">text-align: left;   /* 왼쪽 */\ntext-align: center; /* 가운데 */\ntext-align: right;  /* 오른쪽 */</div>
+
+        <h3 class="sub-title">⑧ text-decoration (텍스트 장식)</h3>
+        <div class="demo"><span class="sample text-decoration-demo">text-decoration: underline;</span></div>
+        <div class="code">text-decoration: none;\ntext-decoration: underline;\ntext-decoration: line-through;</div>
+
+        <h3 class="sub-title">⑨ text-shadow (글자 그림자)</h3>
+        <div class="demo"><span class="sample text-shadow-demo">CSS TEXT SHADOW</span></div>
+        <div class="code">text-shadow: 3px 3px 4px #aab6c8;</div>
+    </section>
+
+    <!-- 03. 위치 속성 -->
+    <section class="section">
+        <h2 class="section-title">03. 위치 속성 (Position Property)</h2>
+        <p class="section-desc">HTML 요소의 배치 기준과 위치를 지정합니다.</p>
+
+        <h3 class="sub-title">① position: static (기본 위치)</h3>
+        <div class="demo">
+            <div class="pos-box static-box">static</div>
+        </div>
+        <div class="code">position: static; /* 기본 문서 흐름 */</div>
+
+        <h3 class="sub-title">② position: relative (현재 위치 기준 이동)</h3>
+        <div class="demo">
+            <div class="pos-box relative-box">relative</div>
+        </div>
+        <div class="code">position: relative;\nleft: 35px;\ntop: 8px;</div>
+
+        <h3 class="sub-title">③ position: absolute (부모 요소 기준 배치)</h3>
+        <div class="demo">
+            <div class="position-stage">
+                <div class="pos-box absolute-box">absolute</div>
+                <span style="position:absolute; left:12px; top:12px; color:#7b8491; font-size:13px;">부모 요소: position: relative</span>
+            </div>
+        </div>
+        <div class="code">부모 요소: position: relative;\n자식 요소: position: absolute;\nright: 18px;\nbottom: 16px;</div>
+
+        <h3 class="sub-title">④ position: fixed (화면 기준 고정)</h3>
+        <div class="demo">
+            <div class="pos-box">fixed 예제</div>
+            <p style="font-size:13px; color:#64748b;">화면 오른쪽 아래의 'fixed' 안내 상자를 확인하세요. 스크롤해도 화면에 고정됩니다.</p>
+        </div>
+        <div class="code">position: fixed;\nright: 18px;\nbottom: 18px;</div>
+
+        <h3 class="sub-title">⑤ position: sticky (스크롤 시 특정 위치에 고정)</h3>
+        <div class="demo">
+            <div class="sticky-wrap">
+                <p class="sticky-title">스크롤해도 상단에 붙어 있는 제목 (sticky)</p>
+                <div class="sticky-content">
+                    <p>첫 번째 콘텐츠입니다.</p>
+                    <p>두 번째 콘텐츠입니다.</p>
+                    <p>세 번째 콘텐츠입니다.</p>
+                    <p>네 번째 콘텐츠입니다.</p>
+                    <p>다섯 번째 콘텐츠입니다.</p>
+                </div>
+            </div>
+        </div>
+        <div class="code">position: sticky;\ntop: 0;</div>
+    </section>
+
+    <!-- 04. 유동 속성 -->
+    <section class="section">
+        <h2 class="section-title">04. 유동 속성 (Float Property)</h2>
+        <p class="section-desc">요소를 왼쪽 또는 오른쪽으로 배치하고, 주변 콘텐츠가 흐르도록 설정합니다.</p>
+
+        <h3 class="sub-title">① float: left (왼쪽 배치)</h3>
+        <div class="demo float-stage">
+            <div class="float-left">float: left</div>
+            <p>박스를 왼쪽으로 배치하면 텍스트와 같은 주변 콘텐츠가 박스의 오른쪽 공간으로 흐릅니다. 이미지와 설명을 나란히 배치하는 레이아웃에서 사용할 수 있습니다.</p>
+        </div>
+        <div class="code">float: left;\nmargin-right: 16px;</div>
+
+        <h3 class="sub-title">② float: right (오른쪽 배치)</h3>
+        <div class="demo float-stage">
+            <div class="float-right">float: right</div>
+            <p>박스를 오른쪽으로 배치하면 텍스트가 박스의 왼쪽 공간으로 흐릅니다. float 방향에 따라 콘텐츠가 배치되는 위치가 달라집니다.</p>
+        </div>
+        <div class="code">float: right;\nmargin-left: 16px;</div>
+
+        <h3 class="sub-title">③ clear: both (float 해제)</h3>
+        <div class="demo">
+            <div class="float-left">float: left</div>
+            <div class="float-right">float: right</div>
+            <div class="clear-box">clear: both — 양쪽 float 요소 아래에서 새 줄로 시작합니다.</div>
+        </div>
+        <div class="code">clear: left;  /* 왼쪽 float 해제 */\nclear: right; /* 오른쪽 float 해제 */\nclear: both;  /* 양쪽 float 해제 */</div>
+
+        <h3 class="sub-title">④ clearfix (부모가 float 자식 높이를 감싸도록 처리)</h3>
+        <div class="demo clearfix">
+            <div class="float-left">float 요소 1</div>
+            <div class="float-right">float 요소 2</div>
+        </div>
+        <div class="code">.clearfix::after {\n    content: "";\n    display: block;\n    clear: both;\n}</div>
+    </section>
+</main>
+
+<div class="fixed-note">position: fixed</div>
+</body>
+</html>
