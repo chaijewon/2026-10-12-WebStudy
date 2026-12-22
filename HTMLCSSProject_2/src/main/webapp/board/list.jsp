@@ -1,9 +1,24 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" import="java.util.*,com.sist.vo.*,com.sist.dao.*"%>
 <%
+      //1. 사용자로부터 페이지를 받는다
+      String strPage=request.getParameter("page");
+      //2. 처음 => 값이 없다 
+      if(strPage==null)
+    	  strPage="1"; // default page
+      int curpage=Integer.parseInt(strPage);
       BoardDAO dao=new BoardDAO();
       List<BoardVO> list=dao.boardListData(1);
       int count=dao.boardRowCount();
+      int totalpage=(int)(Math.ceil(count/10.0)); // 총페이지 
+      int rowCount=count;
+      count=count-((curpage-1)*10);
+      
+      final int BLOCK=5;
+      int startPage=((curpage-1)/BLOCK*BLOCK)+1;
+      int endPage=((curpage-1)/BLOCK*BLOCK)+BLOCK;
+      if(endPage>totalpage)
+    	  endPage=totalpage;
 %>
 <!DOCTYPE html>
 <html lang="ko">
@@ -205,7 +220,7 @@ td.num {
     <div class="board-top">
 
         <div>
-            전체 게시글 <b><%=count %></b>건
+            전체 게시글 <b><%=rowCount %></b>건
         </div>
 
         <div class="board-new">
@@ -255,13 +270,37 @@ td.num {
 
     <!-- 페이지 번호 -->
     <div class="pagination">
-        <a href="#">«</a>
-        <a href="#" class="active">1</a>
-        <a href="#">2</a>
-        <a href="#">3</a>
-        <a href="#">4</a>
-        <a href="#">5</a>
-        <a href="#">»</a>
+        <a href="list.jsp?page=<%=curpage>1?curpage-1:curpage %>">«</a>
+        <%=curpage %> page / <%=totalpage %> pages
+        <a href="list.jsp?page=<%=endPage<totalpage?curpage+1:curpage %>">»</a>
+        <%-- <%
+          if(startPage>1)
+          {
+        %>
+        <a href="list.jsp?page=<%=startPage-1 %>">«</a>
+        <%
+          }
+        %>
+        
+        <%
+          for(int i=startPage;i<=endPage;i++)
+          {
+        %>
+            <a href="list.jsp?page=<%=i %>" class="<%= i==curpage?"active":""%>">
+             <%=i %>
+            </a>
+        <%
+          }
+        %>
+        
+        <% 
+          if(endPage<totalpage)
+          {
+        %>
+        <a href="list.jsp?page=<%=endPage+1 %>">»</a>
+        <%
+          }
+        %> --%>
     </div>
 
 </div>
