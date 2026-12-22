@@ -1,5 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8" import="java.util.*,com.sist.vo.*,com.sist.dao.*"%>
+<%
+      BoardDAO dao=new BoardDAO();
+      List<BoardVO> list=dao.boardListData(1);
+      int count=dao.boardRowCount();
+%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -200,7 +205,7 @@ td.num {
     <div class="board-top">
 
         <div>
-            전체 게시글 <b>128</b>건
+            전체 게시글 <b><%=count %></b>건
         </div>
 
         <div class="board-new">
@@ -225,57 +230,23 @@ td.num {
             </thead>
 
             <tbody>
-
+             
+             <% 
+                for(BoardVO vo:list)
+                { 
+             %>
                 <tr>
-                    <td class="num">128</td>
+                    <td class="num"><%= count--%></td>
                     <td class="title">
-                        <a href="detail.jsp">Spring Boot 프로젝트 질문입니다.</a>
+                        <a href="detail.jsp"><%= vo.getSubject()%></a>
                     </td>
-                    <td>홍길동</td>
-                    <td>26/12/22</td>
-                    <td>125</td>
+                    <td><%=vo.getName() %></td>
+                    <td><%=vo.getRegdate().toString() %></td>
+                    <td><%=vo.getHit() %></td>
                 </tr>
-
-                <tr>
-                    <td class="num">127</td>
-                    <td class="title">
-                        <a href="detail.jsp">Hello JDBC 프로젝트 완성했습니다.</a>
-                    </td>
-                    <td>김철수</td>
-                    <td>26/12/21</td>
-                    <td>98</td>
-                </tr>
-
-                <tr>
-                    <td class="num">126</td>
-                    <td class="title">
-                        <a href="detail.jsp">Java 공부 방법 공유합니다.</a>
-                    </td>
-                    <td>이영희</td>
-                    <td>26/12/20</td>
-                    <td>75</td>
-                </tr>
-
-                <tr>
-                    <td class="num">125</td>
-                    <td class="title">
-                        <a href="detail.jsp">Oracle SQL 질문 있습니다.</a>
-                    </td>
-                    <td>박민수</td>
-                    <td>26/12/19</td>
-                    <td>56</td>
-                </tr>
-
-                <tr>
-                    <td class="num">124</td>
-                    <td class="title">
-                        <a href="detail.jsp">오늘 수업 내용 정리했습니다.</a>
-                    </td>
-                    <td>최유진</td>
-                    <td>26/12/18</td>
-                    <td>42</td>
-                </tr>
-
+             <%
+                }
+             %>
             </tbody>
 
         </table>
