@@ -100,5 +100,29 @@ public class BoardDAO {
 	   }
 	   return count;
    }
+   // insert 
+   public void boardInsert(BoardVO vo)
+   {
+	   try
+	   {
+		   getConnection();
+		   String sql="INSERT INTO board VALUES("
+				     +"(SELECT NVL(MAX(no)+1,1) FROM board),"
+				     +"?,?,?,?,SYSDATE,0)";
+		   ps=conn.prepareStatement(sql);
+		   ps.setString(1, vo.getName());
+		   ps.setString(2, vo.getSubject());
+		   ps.setString(3, vo.getContent());
+		   ps.setString(4, vo.getPwd());
+		   ps.executeUpdate();
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+   }
    
 }

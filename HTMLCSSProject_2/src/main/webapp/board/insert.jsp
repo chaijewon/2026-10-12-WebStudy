@@ -170,13 +170,52 @@ body {
     <div class="board-header">
         <h1>게시글 작성</h1>
     </div>
-
+    <!-- 
+       <form> 
+         => 데이터를 모아서 한번에 전송 
+         => action : 어떤 파일로 전송할 지 설정 
+         => method : restful : 다른 프로그램과 연동 
+                     post : insert
+                     get : select 
+                     delete : delete 
+                     put : update 
+                     ----------------- 일반 
+                        post / get 
+                               | find,list , detail 
+                        | insert/update/delete
+          get방식 : URL에 데이터 노출 : 보안상 
+                   파일명?변수=데이터 
+                   <a> , location.href 
+          post방식 : 내부 네트워크를 이용해서 전송 => 데이터 노출이 없다 
+                    보안 
+                   1. <form>
+                   2. ajax => GET/POST
+                   3. axios.get() , axios.post()
+                   4. sendRedirect() => GET
+                   
+         태그
+          <img> , <a> , <form> , <p> , <input> 
+          <select> , <textarea> , <button> 
+          <table> <ul>
+          <div> <span>
+          
+          => CSS : class / id / 태그명 
+                   후손 태그 
+     -->
     <!-- 글쓰기 폼 -->
     <form class="write-form" action="insert_ok.jsp" method="post">
 
         <!-- 작성자 -->
         <div class="form-group">
             <label>작성자</label>
+            <!-- 
+              name="name" : 자바로 전송할때 구분자 
+              required : HTML5에서 등장 => 반드시 입력 요구될때 
+                         IE(X)
+              request.getParameter("name")
+              => 입력된 데이터를 가지고 온다 
+              GET['name'] : DJango => fastApi 
+             -->
             <input type="text"
                    name="name"
                    placeholder="작성자 이름을 입력하세요"
