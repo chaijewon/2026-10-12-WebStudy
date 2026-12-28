@@ -38,19 +38,73 @@
       보안 / HTML없이 연결 => 서블릿 => Controller => Spring도 서블릿으로 제작  
       DB / Manager => Model ==> MVC
       화면 UI => JSP => View 
+      
+      Servlet ===== JSP ====== MVC ===== ThymeLeaf
+      ----------------------------- 설정이 없다 
+      
+      POST / GET을 동시 처리 
+      protected void _jspService(HttpServletRequest request, 
+        HttpServletResponse response) throws ServletException, IOException {
+        PageContext pageContext;
+        HttpSession session = null;
+        ServletContext application;
+        ServletConfig config;
+        JspWriter out = null;
+        Object page = this;
+        코딩 
+      }
  --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8" import="java.util.*"%>
+<%@ page import="com.sist.vo.*" %>
+<%@ page import="com.sist.dao.*" %>
+<%
+    EmpDAO dao=EmpDAO.getInstance();
+    List<EmpVO> list=dao.empListData();
+%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
+<link rel="stylesheet" href="../css/table.css">
+<style type="text/css">
+.table {
+  width: 800px;
+  margin: 10px auto;
+}
+</style>
 </head>
 <body>
  <%-- 자바의 변수는 자바 영역이 아닌 부분에서 코딩시 일반 텍스트로 인식한다 --%>
- String name="홍길동";
- System.out.println(name);
+   <h1>사원 정보</h1>
+   <table class="table">
+     <thead>
+       <tr>
+         <th>사번</th>
+         <th>이름</th>
+         <th>직위</th>
+         <th>입사일</th>
+         <th>급여</th>
+       </tr>
+     </thead>
+     <tbody>
+       <%
+          for(EmpVO vo:list)
+          {
+       %>
+             <tr>
+              <td><% out.println(vo.getEmpno()); %></td>
+              <td><%= vo.getEname() %></td>
+              <td><%=vo.getJob() %></td>
+              <td><%=vo.getHiredate().toString() %></td>
+              <td><%=vo.getSal() %></td>
+             </tr>
+       <%
+          }
+       %>
+     </tbody>
+   </table>
 </body>
 </html>
 

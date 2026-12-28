@@ -80,8 +80,23 @@ public class EmpListServlet extends HttpServlet {
 	 *      = print()
 	 *      = println()
 	 *      = write()
+	 *      
+	 *    서블릿 
+	 *     = 변경시마다 컴파일을 한다 
+	 *     = HTML 코딩이 문자열이기 때문에 구현이 어렵다 
+	 *       디자인시에 문제가 발생 
+	 *     = 보안이 뛰어나다 
+	 *     = View(HTML UI)로 사용하지 않는다 
+	 *     = 연결 (HTML + 자바) , 로직 
+	 *     ----------------------------  보완 : JSP
+	 *     JSP => HTML + 자바 
+	 *      => 구분 
+	 *      
+	 *     doGet() : Get ----
+	 *                       | ===> service 
+	 *     doPost() : Post --
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// default 
 		response.setContentType("text/html;charset=UTF-8");
 		// HTML : text/html , XML : text/xml , JSON : text/plain
@@ -93,16 +108,43 @@ public class EmpListServlet extends HttpServlet {
 		out.println("<html>");
 		out.println("<head>");
 		out.println("<link rel=stylesheet href=css/table.css>");
+		out.println("<style>");
+		out.println(".table {width:800px;margin:10px auto;}");
+		out.println("</style>");
 		out.println("</head>");
 		out.println("<body>");
 		// 화면 출력 
+		out.println("<h1>사원 목록</h1>");
+		out.println("<table class=table>");
+		out.println("<thead>");
+		out.println("<tr>");
+		out.println("<th>사번</th>");
+		out.println("<th>이름</th>");
+		out.println("<th>직위</th>");
+		out.println("<th>입사일</th>");
+		out.println("<th>급여</th>");
+		out.println("</tr>");
+		out.println("</thead>");
+		out.println("<tbody>");
+		for(EmpVO vo:list)
+		{
+			out.println("<tr>");
+			out.println("<td>"+vo.getEmpno()+"</td>");
+			out.println("<td>"+vo.getEname()+"</td>");
+			out.println("<td>"+vo.getJob()+"</td>");
+			out.println("<td>"+vo.getHiredate().toString()+"</td>");
+			out.println("<td>"+vo.getSal()+"</td>");
+			out.println("</tr>");
+		}
+		out.println("</tbody>");
+		out.println("</table>");
 		out.println("</body>");
 		out.println("</html>");
 		
 	}
 
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-	}
+//	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+//		
+//	}
 
 }
