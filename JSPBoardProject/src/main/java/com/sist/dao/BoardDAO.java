@@ -79,12 +79,30 @@ public class BoardDAO {
 	   {
 		   // 1. Connection 빌리기 
 		   getConnection();
-		   // 2. SQL 제작 
-		   String sql="SELECT no,subject,name,regdate,hit ";
-				     
+		   // 2. SQL 제작 => INDEX 자동으로 생성 => PK , Unique
+		   String sql="SELECT /*+ INDEX_DESC(jspBoard jb_no_pk)*/no,subject,name,regdate,hit "
+				     +"FROM jspBoard "
+				     +"OFFSET ? ROWS FETCH NEXT 10 ROWS ONLY";
+		   // MySQL , PostgreSQL => LIMIT 	     
 		   // 3. 오라클 전송 
+		   ps=conn.prepareStatement(sql);
+		   // 3-1 ? => 값을 채운다 
+		   ps.setInt(1, (page-1)*10);
 		   // 4. 실행 결과를 가지고 온다 
-		   // 5. List에 담기 
+		   ResultSet rs=ps.executeQuery();
+		   // 5. List에 담기 ==> selectList(SQL,VO)
+		   while(rs.next())
+		   {
+			   BoardVO vo=new BoardVO();
+			   vo.setNo(rs.getInt(1));
+			   vo.setSubject(rs.getString(2));
+			   vo.setName(rs.getString(3));
+			   vo.setRegdate(rs.getDate(4));
+			   vo.setHit(rs.getInt(5));
+			   
+			   list.add(vo);
+		   }
+		   rs.close();
 	   }catch(Exception ex)
 	   {
 		   // 오류 체크 
@@ -98,7 +116,60 @@ public class BoardDAO {
 	   return list;
    }
    // 1-1. 총페이지 SELECT
+   public int boardTotalPage()
+   {
+	   int total=0;
+	   try
+	   {
+		   // Connection 주소 얻기 
+		   getConnection();
+		   // SQL 
+		   String sql="SELECT CEIL(COUNT(*)/10) FROM jspBoard";
+		   // 오라클 전송 
+		   ps=conn.prepareStatement(sql);
+		   // 실행 요청 => 결과값 받기 
+		   ResultSet rs=ps.executeQuery();
+		   // 첫번째 데이터 출력위치에 커서 이동 
+		   rs.next();
+		   total=rs.getInt(1);
+		   rs.close();
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace(); // 오류 확인
+	   }
+	   finally
+	   {
+		   // 반환 => Connection (재사용)
+		   disConnection();
+	   }
+	   return total;
+   }
    // 2. 글쓰기  INSERT
+   public void boardInsert(BoardVO vo)
+   {
+	   try
+	   {
+		   getConnection();
+		   String sql="INSERT INTO jspBoard(no,name,subject,content,pwd) "
+				     +"VALUES(jb_no_seq.nextval,?,?,?,?)";
+		   ps=conn.prepareStatement(sql);
+		   // ?에 값 채우기 
+		   ps.setString(1, vo.getName());
+		   ps.setString(2, vo.getSubject());
+		   ps.setString(3, vo.getContent());
+		   ps.setString(4, vo.getPwd());
+		   
+		   // 실행 요청 
+		   ps.executeUpdate(); // commit이 추가 
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+   }
    // 3. 상세보기 SELECT
    // 4. 수정  UPDATE
    // 5. 삭제  DELETE 
