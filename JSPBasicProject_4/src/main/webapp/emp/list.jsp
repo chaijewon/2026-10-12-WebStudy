@@ -56,16 +56,67 @@
            
            Connection Pool : Connection 객체 저장 
            ------------------------------------ 관리는 tomcat
+           
+       <Resource 
+           name="jdbc/oracle"
+           auth="Container"
+           type="javax.sql.DataSource"
+           driverClassName="oracle.jdbc.driver.OracleDriver"
+           url="jdbc:oracle:thin:@localhost:1521:xe"
+           username="hr"
+           password="happy"
+           maxActive="10"
+           maxIdle="10"
+           maxWait="-1"
+        />
  --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8" import="java.util.*,com.sist.dao.*"%>
+<%
+    EmpDAO dao=EmpDAO.getInstance();
+    List<EmpVO> list=dao.empListData();
+%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
+<link rel="stylesheet" href="../css/table.css">
+<style type="text/css">
+.table {
+   width: 800px;
+   margin: 0px auto;
+}
+</style>
 </head>
 <body>
-
+   <h1>사원 목록</h1>
+   <table class="table">
+     <thead>
+       <tr>
+         <th>사번</th>
+         <th>이름</th>
+         <th>직위</th>
+         <th>입사일</th>
+         <th>급여</th>
+       </tr>
+     </thead>
+     <tbody>
+       <%
+          for(EmpVO vo:list)
+          {
+       %>
+             <tr>
+               <td><%=vo.getEmpno() %></td>
+               <td><%=vo.getEname() %></td>
+               <td><%=vo.getJob() %></td>
+               <td><%=vo.getHiredate().toString() %></td>
+               <td><%=vo.getSal() %></td>
+             </tr>
+       <%
+          }
+       %>
+     </tbody>
+   </table>
 </body>
 </html>
