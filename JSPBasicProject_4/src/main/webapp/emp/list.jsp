@@ -69,6 +69,19 @@
            maxIdle="10"
            maxWait="-1"
         />
+        
+             name="jdbc/oracle" = 주소값 (Connection 주소) => 별칭
+             auth="Container" = 관리자 (Connection) = 톰캣
+             type="javax.sql.DataSource" = Connection 정보 얻기
+             
+             driverClassName="oracle.jdbc.driver.OracleDriver"
+             url="jdbc:oracle:thin:@localhost:1521:xe"
+             username="hr"
+             password="happy"
+             
+             maxActive="10" : 최대 접속자 
+             maxIdle="10" : 실제 접속자을 받는 POOL안에 있는 Connection
+             maxWait="-1" : 대기시간 무한.
  --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" import="java.util.*,com.sist.dao.*"%>
