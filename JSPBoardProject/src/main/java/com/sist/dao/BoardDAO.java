@@ -171,6 +171,45 @@ public class BoardDAO {
 	   }
    }
    // 3. 상세보기 SELECT
+   public BoardVO boardDetailData(int no)
+   {
+	   BoardVO vo=new BoardVO();
+	   try
+	   {
+		   getConnection();
+		   String sql="UPDATE jspBoard SET "
+				     +"hit=hit+1 "
+				     +"WHERE no=?";
+		   ps=conn.prepareStatement(sql);
+		   ps.setInt(1, no);
+		   ps.executeUpdate();
+		   
+		   sql="SELECT no,name,subject,content,regdate,hit "
+			  +"FROM jspBoard "
+			  +"WHERE no=?";
+		   
+		   ps=conn.prepareStatement(sql);
+		   ps.setInt(1, no);
+		   
+		   ResultSet rs=ps.executeQuery();
+		   rs.next();
+		   vo.setNo(rs.getInt(1));
+		   vo.setName(rs.getString(2));
+		   vo.setSubject(rs.getString(3));
+		   vo.setContent(rs.getString(4));
+		   vo.setRegdate(rs.getDate(5));
+		   vo.setHit(rs.getInt(6));
+		   rs.close();
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+	   return vo;
+   }
    // 4. 수정  UPDATE
    // 5. 삭제  DELETE 
    /////////////////////////// C(INSERT)R(SELECT)U(UPDATE)D(DELETE)
